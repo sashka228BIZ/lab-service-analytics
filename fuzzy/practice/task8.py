@@ -31,7 +31,6 @@ print("\nПродажи с дневным изменением:\n", df[['Sales',
 
 fig, axes = plt.subplots(2, 1, figsize = (12, 8), sharex = True)
 
-# График дневной со скользящими средними
 axes[0].plot(df.index, df['Sales'], color = 'gray', alpha = 0.4, label = 'Дневные')
 axes[0].plot(df.index, df['Rolling_7'], label = 'Скользящее среднее (7)', color = 'blue')
 axes[0].plot(df.index, df['Rolling_30'], label = 'Скользящее среднее (30)', color = 'red')
@@ -40,7 +39,6 @@ axes[0].legend()
 axes[0].grid(True)
 axes[0].set_title('Дневные продажи и скользящие средние')
 
-# Визуализация - месячные продажи
 axes[1].bar(monthly_sales.index, monthly_sales.values, width = 20, color = 'orange', edgecolor = 'black')
 axes[1].set_ylabel('Продажи за месяц, шт.')
 axes[1].set_xlabel('Дата')

@@ -12,22 +12,21 @@ months = np.arange(1, 13)
 product_A = np.array([120, 135, 148, 162, 175, 190, 210, 225, 240, 260, 275, 300])
 product_B = np.array([80, 88, 95, 100, 110, 115, 130, 140, 155, 160, 170, 185])
 
-# 1. Линейный график (plot) с несколькими линиями
-plt.figure(figsize=(10, 5))   # Размер фигуры в дюймах
+plt.figure(figsize=(10, 5))
 plt.plot(months, product_A, marker='o', linestyle= '-', color='blue', label='Продукт А')
 plt.plot(months, product_B, marker='s', linestyle= '--', color='red', label='Продукт Б')
 plt.xlabel('Месяц', fontsize = 12)
 plt.ylabel('Выручка, тыс. руб.', fontsize = 14)
-plt.xticks(months) # Все месяца по оси Х
+plt.xticks(months)
 plt.title('Продажи по месяцам')
 plt.legend()
 plt.grid(True, linestyle=':', alpha=0.7)
-plt.tight_layout() # Улучшает размещение элементов
-plt.savefig('sales_line.png', dpi=150) # Сохраняет в файл
+plt.tight_layout()
+plt.savefig('sales_line.png', dpi=150)
 plt.close()
 
 x = np.arange(len(months))
-width = 0.35  # ширина столбца
+width = 0.35
  
 fig, ax = plt.subplots(figsize=(10, 5))
 bars1 = ax.bar(x - width/2, product_A, width, label='Продукт А', color='blue')
@@ -57,7 +56,7 @@ plt.savefig('sales_bar.png', dpi=150)
 plt.close()
 
 plt.figure(figsize=(8, 6))
-sizes_A = product_A / 2  # масштабируем размер точек
+sizes_A = product_A / 2
 scatter = plt.scatter(months, product_A, s=sizes_A, c=months, cmap='viridis', alpha=0.7)
 plt.colorbar(scatter, label='Месяц')
 plt.xlabel('Месяц')

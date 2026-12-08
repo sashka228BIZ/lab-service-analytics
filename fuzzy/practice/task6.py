@@ -3,7 +3,6 @@ import numpy as np
 import pandas as pd
 
 
-# 1. Создание Series
 grades = pd.Series([4.5, 3.8, 4.9, 4.2], index = ['Иванов', 'Петров', 'Сидоров', 'Козлов'], name = 'Средний балл')
 print("Series - оценки:\n", grades)
 print("Средний балл по группе:", grades.mean())
