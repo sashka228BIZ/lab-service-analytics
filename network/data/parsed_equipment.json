@@ -1,0 +1,17 @@
+[
+  {
+    "inventory_number": "ЛАБ-01",
+    "name": "Цифровой осциллограф",
+    "status": "repair"
+  },
+  {
+    "inventory_number": "ЛАБ-02",
+    "name": "Лабораторный источник питания",
+    "status": "broken"
+  },
+  {
+    "inventory_number": "ЛАБ-03",
+    "name": "Термовоздушная станция",
+    "status": "working"
+  }
+]

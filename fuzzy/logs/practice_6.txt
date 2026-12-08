@@ -1,0 +1,75 @@
+Series - оценки:
+ Иванов     4.5
+Петров     3.8
+Сидоров    4.9
+Козлов     4.2
+Name: Средний балл, dtype: float64
+Средний балл по группе: 4.3500000000000005
+Студенты с баллом выше 4.0:
+ Иванов     4.5
+Сидоров    4.9
+Козлов     4.2
+Name: Средний балл, dtype: float64
+
+DataFrame сотрудников: 
+       Name  Age Department  Salary  Experience
+0     Анна   25         IT   60000           3
+1    Борис   32         HR   50000           8
+2   Виктор   28         IT   75000           5
+3   Галина   35    Finance   80000          12
+4  Дмитрий   29         HR   52000           4
+
+Информация о данных:
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 5 entries, 0 to 4
+Data columns (total 5 columns):
+ #   Column      Non-Null Count  Dtype 
+---  ------      --------------  ----- 
+ 0   Name        5 non-null      object
+ 1   Age         5 non-null      int64 
+ 2   Department  5 non-null      object
+ 3   Salary      5 non-null      int64 
+ 4   Experience  5 non-null      int64 
+dtypes: int64(3), object(2)
+memory usage: 332.0+ bytes
+
+Описательная статистика числовых столбцов:
+              Age        Salary  Experience
+count   5.000000      5.000000    5.000000
+mean   29.800000  63400.000000    6.400000
+std     3.834058  13520.355025    3.646917
+min    25.000000  50000.000000    3.000000
+25%    28.000000  52000.000000    4.000000
+50%    29.000000  60000.000000    5.000000
+75%    32.000000  75000.000000    8.000000
+max    35.000000  80000.000000   12.000000
+
+Средняя зарплата по отделам:
+ Department
+Finance    80000.0
+HR         51000.0
+IT         67500.0
+Name: Salary, dtype: float64
+
+Сотрудники Age > 28 и Salary > 55000:
+      Name  Age Department  Salary  Experience
+3  Галина   35    Finance   80000          12
+
+База с бонусом:
+       Name  Age Department  Salary  Experience  Salary_with_bonus
+0     Анна   25         IT   60000           3            66000.0
+1    Борис   32         HR   50000           8            55000.0
+2   Виктор   28         IT   75000           5            82500.0
+3   Галина   35    Finance   80000          12            88000.0
+4  Дмитрий   29         HR   52000           4            57200.0
+
+Сортировка по стажу (убывание):
+       Name  Age Department  Salary  Experience  Salary_with_bonus
+0   Галина   35    Finance   80000          12            88000.0
+1    Борис   32         HR   50000           8            55000.0
+2   Виктор   28         IT   75000           5            82500.0
+3  Дмитрий   29         HR   52000           4            57200.0
+4     Анна   25         IT   60000           3            66000.0
+
+Использование .iloc[0, 2]: Finance
+Использование .loc[1, 'Salary]: 50000

@@ -1,0 +1,46 @@
+x-service: &service
+  build: .
+  environment: &env
+    AMQP_URL: amqp://student:classroom@rabbitmq/
+    REQUESTS_DB: /state/requests.sqlite3
+  volumes: [state:/state]
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment: {RABBITMQ_DEFAULT_USER: student, RABBITMQ_DEFAULT_PASS: classroom}
+    ports: ["127.0.0.1:15672:15672"]
+  mongo:
+    image: mongo:7
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping:1}).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  fastapi:
+    <<: *service
+    ports: ["127.0.0.1:8000:8000"]
+  dispatcher:
+    <<: *service
+    command: python -m api_service.dispatcher
+    restart: on-failure
+    depends_on: [rabbitmq,fastapi]
+  consumer:
+    <<: *service
+    command: python -m api_service.consumer
+    restart: on-failure
+    depends_on: [rabbitmq]
+  django:
+    <<: *service
+    environment:
+      <<: *env
+      DJANGO_DB: /state/django.sqlite3
+      MONGO_URL: mongodb://mongo:27017
+    command: sh -c "python manage.py migrate && python manage.py runserver --insecure 0.0.0.0:8001"
+    ports: ["127.0.0.1:8001:8001"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+volumes:
+  state:
+  mongo_data:

@@ -1,0 +1,239 @@
+{
+  "ranges": {
+    "utilization": [
+      40,
+      120
+    ],
+    "defect_rate": [
+      0,
+      15
+    ],
+    "downtime_pct": [
+      0,
+      30
+    ],
+    "overdue_orders": [
+      0,
+      40
+    ],
+    "staff_availability": [
+      60,
+      100
+    ],
+    "energy_overrun": [
+      -10,
+      30
+    ]
+  },
+  "centers": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "categories": [
+    "низкий",
+    "умеренный",
+    "высокий",
+    "критический"
+  ],
+  "outputs": [
+    [
+      0,
+      0,
+      15,
+      32
+    ],
+    [
+      17,
+      39,
+      59
+    ],
+    [
+      44,
+      61,
+      73
+    ],
+    [
+      62,
+      75,
+      100,
+      100
+    ]
+  ],
+  "singletons": [
+    12,
+    39,
+    66,
+    92
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "op": "and",
+      "level": 0,
+      "conditions": [
+        "utilization:1",
+        "defect_rate:0",
+        "downtime_pct:0"
+      ]
+    },
+    {
+      "id": "R02",
+      "op": "and",
+      "level": 0,
+      "conditions": [
+        "staff_availability:2",
+        "overdue_orders:0",
+        "defect_rate:0"
+      ]
+    },
+    {
+      "id": "R03",
+      "op": "and",
+      "level": 0,
+      "conditions": [
+        "energy_overrun:0",
+        "downtime_pct:0",
+        "utilization:1"
+      ]
+    },
+    {
+      "id": "R04",
+      "op": "or",
+      "level": 1,
+      "conditions": [
+        "utilization:0",
+        "energy_overrun:1"
+      ]
+    },
+    {
+      "id": "R05",
+      "op": "and",
+      "level": 1,
+      "conditions": [
+        "utilization:1",
+        "defect_rate:1"
+      ]
+    },
+    {
+      "id": "R06",
+      "op": "and",
+      "level": 1,
+      "conditions": [
+        "downtime_pct:1",
+        "staff_availability:2"
+      ]
+    },
+    {
+      "id": "R07",
+      "op": "or",
+      "level": 1,
+      "conditions": [
+        "overdue_orders:1",
+        "staff_availability:1"
+      ]
+    },
+    {
+      "id": "R08",
+      "op": "or",
+      "level": 2,
+      "conditions": [
+        "defect_rate:2",
+        "downtime_pct:2"
+      ]
+    },
+    {
+      "id": "R09",
+      "op": "or",
+      "level": 2,
+      "conditions": [
+        "utilization:2",
+        "overdue_orders:2"
+      ]
+    },
+    {
+      "id": "R10",
+      "op": "or",
+      "level": 2,
+      "conditions": [
+        "energy_overrun:2",
+        "staff_availability:0"
+      ]
+    },
+    {
+      "id": "R11",
+      "op": "and",
+      "level": 2,
+      "conditions": [
+        "defect_rate:1",
+        "downtime_pct:1"
+      ]
+    },
+    {
+      "id": "R12",
+      "op": "and",
+      "level": 2,
+      "conditions": [
+        "utilization:0",
+        "downtime_pct:1"
+      ]
+    },
+    {
+      "id": "R13",
+      "op": "and",
+      "level": 2,
+      "conditions": [
+        "staff_availability:1",
+        "overdue_orders:1"
+      ]
+    },
+    {
+      "id": "R14",
+      "op": "and",
+      "level": 3,
+      "conditions": [
+        "defect_rate:2",
+        "downtime_pct:2"
+      ]
+    },
+    {
+      "id": "R15",
+      "op": "and",
+      "level": 3,
+      "conditions": [
+        "utilization:2",
+        "overdue_orders:2"
+      ]
+    },
+    {
+      "id": "R16",
+      "op": "and",
+      "level": 3,
+      "conditions": [
+        "staff_availability:0",
+        "overdue_orders:2"
+      ]
+    },
+    {
+      "id": "R17",
+      "op": "and",
+      "level": 3,
+      "conditions": [
+        "energy_overrun:2",
+        "defect_rate:2"
+      ]
+    },
+    {
+      "id": "R18",
+      "op": "and",
+      "level": 3,
+      "conditions": [
+        "staff_availability:0",
+        "downtime_pct:2"
+      ]
+    }
+  ]
+}

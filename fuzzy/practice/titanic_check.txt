@@ -1,0 +1,53 @@
+Размер датасета: (891, 12)
+Первые 5 строк:
+    PassengerId  Survived  Pclass  ...     Fare Cabin  Embarked
+0            1         0       3  ...   7.2500   NaN         S
+1            2         1       1  ...  71.2833   C85         C
+2            3         1       3  ...   7.9250   NaN         S
+3            4         1       1  ...  53.1000  C123         S
+4            5         0       3  ...   8.0500   NaN         S
+
+[5 rows x 12 columns]
+
+Информация о данных:
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 891 entries, 0 to 890
+Data columns (total 12 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   PassengerId  891 non-null    int64  
+ 1   Survived     891 non-null    int64  
+ 2   Pclass       891 non-null    int64  
+ 3   Name         891 non-null    object 
+ 4   Sex          891 non-null    object 
+ 5   Age          714 non-null    float64
+ 6   SibSp        891 non-null    int64  
+ 7   Parch        891 non-null    int64  
+ 8   Ticket       891 non-null    object 
+ 9   Fare         891 non-null    float64
+ 10  Cabin        204 non-null    object 
+ 11  Embarked     889 non-null    object 
+dtypes: float64(2), int64(5), object(5)
+memory usage: 83.7+ KB
+
+Пропуски в столбцах:
+ Age         177
+Cabin       687
+Embarked      2
+dtype: int64
+Процент пропусков:
+ Age         19.865320
+Cabin       77.104377
+Embarked     0.224467
+dtype: float64
+
+Столбец Age после заполнения (первые 5): [22. 38. 26. 35. 35.]
+
+Пропуски после обработки:
+ Series([], dtype: int64)
+
+Количество дубликатов строк: 0
+
+Столбцы после переименования: ['PassengerId', 'Survival', 'Ticket_Class', 'Name', 'Sex', 'Age', 'Siblings_Spouse', 'Parents_Children', 'Ticket', 'Fare', 'Embarked']
+
+Очищенные данные сохранены в titanic_cleaned.csv

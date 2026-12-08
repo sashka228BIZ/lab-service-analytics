@@ -1,0 +1,4 @@
+utilization,defect_rate,downtime_pct,overdue_orders,staff_availability,energy_overrun,mamdani,sugeno,category
+80,0,0,0,100,-10,12.262411347517729,12.0,низкий
+90,7,15,20,80,10,46.50021141010539,51.31875,умеренный
+120,15,30,40,60,30,76.72314961208957,82.25,критический

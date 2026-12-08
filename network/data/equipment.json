@@ -1,0 +1,26 @@
+[
+  {
+    "inventory_number": "ЛАБ-01",
+    "name": "Цифровой осциллограф",
+    "equipment_type": "измеритель",
+    "department": "Лаборатория электроники",
+    "production_year": 2022,
+    "status": "repair"
+  },
+  {
+    "inventory_number": "ЛАБ-02",
+    "name": "Лабораторный источник питания",
+    "equipment_type": "источник питания",
+    "department": "Лаборатория электроники",
+    "production_year": 2023,
+    "status": "broken"
+  },
+  {
+    "inventory_number": "ЛАБ-03",
+    "name": "Термовоздушная станция",
+    "equipment_type": "монтажная станция",
+    "department": "Лаборатория электроники",
+    "production_year": 2024,
+    "status": "working"
+  }
+]
